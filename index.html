@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1f4">
+  <meta name="description" content="You're invited to celebrate Saanvi's first birthday on Sunday, 13 December 2026.">
+  <title>Saanvi's First Birthday Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Generated using AppDeploy UI skill */
+    :root { --ink:#633b49; --muted:#896b76; --rose:#b83268; --gold:#c99a4d; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; padding:22px 14px 36px; color:var(--ink);
+      font-family:"DM Sans",sans-serif;
+      background:
+        radial-gradient(circle at 8% 8%,rgba(255,183,202,.42),transparent 25rem),
+        radial-gradient(circle at 95% 85%,rgba(246,211,166,.38),transparent 25rem),
+        #fff5f5;
+    }
+    .page { width:min(100%,560px); margin:0 auto; }
+    .poster-wrap {
+      overflow:hidden; border-radius:22px; background:#ffe9ed;
+      border:1px solid rgba(194,129,139,.35);
+      box-shadow:0 18px 50px rgba(128,63,85,.17);
+    }
+    .poster { display:block; width:100%; height:auto; }
+    .event-card {
+      margin-top:16px; padding:24px 20px; text-align:center;
+      border:1px solid #f0d5d9; border-radius:22px;
+      background:rgba(255,253,250,.94);
+      box-shadow:0 12px 34px rgba(128,63,85,.09);
+    }
+    .eyebrow { color:var(--rose); text-transform:uppercase; letter-spacing:.18em; font-size:10px; font-weight:700; }
+    h1 { margin:8px 0 5px; font:600 29px "Playfair Display",Georgia,serif; color:#9f315e; }
+    .date { margin:0; font-weight:700; font-size:15px; }
+    .time { margin:5px 0 18px; color:var(--muted); font-size:13px; }
+    .venue-label { color:var(--gold); font-size:10px; text-transform:uppercase; letter-spacing:.18em; font-weight:700; }
+    .venue { margin:6px 0 3px; font-size:18px; font-weight:700; }
+    .location { margin:0; color:var(--muted); font-size:13px; }
+    .parents { margin:17px 0 0; color:var(--muted); font-size:13px; line-height:1.8; }
+    .parents strong { color:var(--ink); }
+    .actions { display:grid; gap:10px; margin-top:20px; }
+    .btn {
+      display:flex; justify-content:center; align-items:center; gap:9px;
+      width:100%; padding:15px 18px; border:0; border-radius:999px;
+      text-decoration:none; cursor:pointer; font:700 14px "DM Sans",sans-serif;
+      transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .btn:active { transform:scale(.98); }
+    .primary { color:white; background:linear-gradient(110deg,#c34f7b,#a92e62); box-shadow:0 8px 18px rgba(169,46,98,.2); }
+    .secondary { color:#8e365d; background:#fbe8ed; border:1px solid #efd0d9; }
+    .closing { margin:18px 0 0; color:#a24b6e; font:italic 17px "Playfair Display",Georgia,serif; }
+    @media(min-width:520px) { body { padding-top:32px; } .event-card { padding:28px; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="poster-wrap">
+      <img class="poster" src="Saanvi’s Enchanted First Birthday.png" alt="Saanvi's first birthday invitation poster">
+    </div>
+
+    <section class="event-card" aria-label="Birthday venue and event details">
+      <div class="eyebrow">The celebration details</div>
+      <h1>Come celebrate with us!</h1>
+      <p class="date">Sunday, 13 December 2026</p>
+      <p class="time">Cake cutting · 11:00 AM</p>
+      <p class="time">Lunch · 12:30 PM</p>
+
+      <div class="venue-label">Venue</div>
+      <div class="venue">Vyapara Bhavan Hall</div>
+      <p class="location">Almavu Junction</p>
+
+      <p class="parents">With love,<br><strong>Sajith C.B. &amp; Prasanthi</strong></p>
+
+      <div class="actions">
+        <a class="btn primary" href="https://maps.app.goo.gl/ZYN9fk9cKbEVhc4i9" target="_blank" rel="noopener noreferrer">📍 Get Directions</a>
+        <button class="btn secondary" id="shareButton" type="button">↗ Share Invitation</button>
+      </div>
+      <p class="closing">Your presence will make the day even more special ♡</p>
+    </section>
+  </main>
+
+  <script>
+    const shareButton = document.getElementById("shareButton");
+    const invitationText =
+      "You're invited to Saanvi's 1st birthday!\\n" +
+      "Sunday, 13 December 2026 · Cake cutting at 11:00 AM\\n" +
+      "Vyapara Bhavan Hall, Almavu Junction\\n" +
+      "Directions: https://maps.app.goo.gl/ZYN9fk9cKbEVhc4i9";
+
+    shareButton.addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Saanvi's First Birthday", text: invitationText, url: location.href });
+        } catch (error) {
+          if (error.name !== "AbortError") alert("Sharing was not available. Please copy the invitation link from your browser.");
+        }
+      } else {
+        try {
+          await navigator.clipboard.writeText(invitationText + "\\n" + location.href);
+          shareButton.textContent = "✓ Invitation details copied";
+          setTimeout(() => shareButton.textContent = "↗ Share Invitation", 2200);
+        } catch {
+          location.href = "https://wa.me/?text=" + encodeURIComponent(invitationText);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
