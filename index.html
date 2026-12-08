@@ -61,11 +61,11 @@
     .primary { color:white; background:linear-gradient(110deg,#c34f7b,#a92e62); box-shadow:0 8px 18px rgba(169,46,98,.2); }
     .secondary { color:#8e365d; background:#fbe8ed; border:1px solid #efd0d9; }
     .closing { margin:18px 0 0; color:#a24b6e; font:italic 17px "Playfair Display",Georgia,serif; }
-    .call-button {
+    .sticky-actions {
       position:fixed; z-index:10; left:50%; bottom:calc(12px + env(safe-area-inset-bottom));
+      display:grid; grid-template-columns:1fr 1fr; gap:10px;
       width:min(calc(100% - 28px),532px); transform:translateX(-50%);
     }
-    .call-button:active { transform:translateX(-50%) scale(.98); }
     @media(min-width:520px) { body { padding-top:32px; } .event-card { padding:28px; } }
   </style>
 </head>
@@ -99,7 +99,10 @@
     </section>
   </main>
 
-  <a class="btn primary call-button" href="tel:9745329962" aria-label="Call us">☎ Call</a>
+  <div class="sticky-actions" aria-label="Quick actions">
+    <a class="btn primary" href="tel:9745329962" aria-label="Call us">☎ Call</a>
+    <a class="btn secondary" href="https://maps.app.goo.gl/ZYN9fk9cKbEVhc4i9" target="_blank" rel="noopener noreferrer">📍 Get Directions</a>
+  </div>
 
   <script>
     const shareButton = document.getElementById("shareButton");
