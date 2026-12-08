@@ -14,7 +14,7 @@
     :root { --ink:#633b49; --muted:#896b76; --rose:#b83268; --gold:#c99a4d; }
     * { box-sizing:border-box; }
     body {
-      margin:0; padding:22px 14px 36px; color:var(--ink);
+      margin:0; padding:22px 14px calc(104px + env(safe-area-inset-bottom)); color:var(--ink);
       font-family:"DM Sans",sans-serif;
       background:
         radial-gradient(circle at 8% 8%,rgba(255,183,202,.42),transparent 25rem),
@@ -54,6 +54,11 @@
     .primary { color:white; background:linear-gradient(110deg,#c34f7b,#a92e62); box-shadow:0 8px 18px rgba(169,46,98,.2); }
     .secondary { color:#8e365d; background:#fbe8ed; border:1px solid #efd0d9; }
     .closing { margin:18px 0 0; color:#a24b6e; font:italic 17px "Playfair Display",Georgia,serif; }
+    .call-button {
+      position:fixed; z-index:10; left:50%; bottom:calc(12px + env(safe-area-inset-bottom));
+      width:min(calc(100% - 28px),532px); transform:translateX(-50%);
+    }
+    .call-button:active { transform:translateX(-50%) scale(.98); }
     @media(min-width:520px) { body { padding-top:32px; } .event-card { padding:28px; } }
   </style>
 </head>
@@ -83,6 +88,8 @@
       <p class="closing">Your presence will make the day even more special ♡</p>
     </section>
   </main>
+
+  <a class="btn primary call-button" href="tel:9745329962" aria-label="Call 9745329962">☎ Call 9745329962</a>
 
   <script>
     const shareButton = document.getElementById("shareButton");
