@@ -41,6 +41,13 @@
     .venue-label { color:var(--gold); font-size:10px; text-transform:uppercase; letter-spacing:.18em; font-weight:700; }
     .venue { margin:6px 0 3px; font-size:18px; font-weight:700; }
     .location { margin:0; color:var(--muted); font-size:13px; }
+    .location-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px; margin-top:6px; }
+    .location-call {
+      display:inline-flex; align-items:center; padding:6px 12px;
+      border:1px solid #efd0d9; border-radius:999px;
+      color:#8e365d; background:#fbe8ed; text-decoration:none;
+      font-size:12px; font-weight:700; white-space:nowrap;
+    }
     .parents { margin:17px 0 0; color:var(--muted); font-size:13px; line-height:1.8; }
     .parents strong { color:var(--ink); }
     .actions { display:grid; gap:10px; margin-top:20px; }
@@ -77,7 +84,10 @@
 
       <div class="venue-label">Venue</div>
       <div class="venue">Vyapara Bhavan Hall</div>
-      <p class="location">Almavu Junction</p>
+      <div class="location-row">
+        <p class="location">Almavu Junction</p>
+        <a class="location-call" href="tel:9745329962" aria-label="Call us">☎ Call</a>
+      </div>
 
       <p class="parents">With love,<br><strong>Sajith C.B. &amp; Prasanthi</strong></p>
 
@@ -89,7 +99,7 @@
     </section>
   </main>
 
-  <a class="btn primary call-button" href="tel:9745329962" aria-label="Call 9745329962">☎ Call 9745329962</a>
+  <a class="btn primary call-button" href="tel:9745329962" aria-label="Call us">☎ Call</a>
 
   <script>
     const shareButton = document.getElementById("shareButton");
